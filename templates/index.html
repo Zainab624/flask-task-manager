@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <a href="/logout" class="logout">Logout</a>
+    <h1>My Tasks</h1>
+
+    <form method="POST" class="add-form">
+        <input type="text" name="task" placeholder="Add a new task..." required>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+    {% for task in tasks %}
+        <li>
+            <span>
+                {% if task[2] == 1 %}
+                    <s>{{ task[1] }}</s>
+                {% else %}
+                    {{ task[1] }}
+                {% endif %}
+            </span>
+            <span class="actions">
+                <a href="/toggle/{{ task[0] }}">
+                    {% if task[2] == 1 %}Undo{% else %}Done{% endif %}
+                </a>
+                <a href="/delete/{{ task[0] }}" style="color:#e74c3c;">Delete</a>
+            </span>
+        </li>
+    {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
